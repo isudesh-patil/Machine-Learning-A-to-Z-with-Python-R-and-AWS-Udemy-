@@ -1,24 +1,26 @@
 # Data Preprocessing
 
 #Importing Dataset
-dataset = read.csv("'Data.csv'")
+dataset = read.csv("Data.csv")
 
 # #Handling missing values
-# dataset$Age = ifelse(is.na(dataset$Age), ave(dataset$Age, FUN = function(x) mean(x, na.rm = TRUE)),
-#                      dataset$Age)
-# # dataset$Salary  = ifelse(is.na(dataset$Salary), ave(dataset$Salary, FUN = function(x) mean(x, na.rm = TRUE)),
-# #                          dataset$Salary)
+dataset$Age = ifelse(is.na(dataset$Age), ave(dataset$Age, FUN = function(x) mean(x, na.rm = TRUE)),
+                     dataset$Age)
+                     
+dataset$Salary  = ifelse(is.na(dataset$Salary), ave(dataset$Salary, FUN = function(x) mean(x, na.rm = TRUE)),
+                         dataset$Salary)
 
 # # #Encoding the Categorical data
-# dataset$Country = factor(dataset$Country,
-#                          levels = c('Germany', 'Spain', 'France'),
-#                          labels = c(1, 2, 3))
+dataset$Country = factor(dataset$Country,
+                         levels = c('Germany', 'Spain', 'France'),
+                         labels = c(1, 2, 3))
 
-# dataset$Purchased = factor(dataset$Purchased,
-#                            levels = c('Yes', 'No'),
-#                            labels = c(1, 0))
+dataset$Purchased = factor(dataset$Purchased,
+                           levels = c('Yes', 'No'),
+                           labels = c(1, 0))
 
 # #Splitting the dataset into training set and test set
-# #install.packages('caTools')
-# library(caTools)
+# install.packages('caTools')
+library(caTools)
+
 
