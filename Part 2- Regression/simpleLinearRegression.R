@@ -18,3 +18,26 @@ regressor = lm(formula = Salary ~ YearsExperience, data = training_set)
 
 # Predicting the Test set results
 y_pred = predict(regressor, newdata = test_set)
+
+# Visualising the Training set results
+# install.packages('ggplot2')
+library(ggplot2)
+ggplot() + 
+    geom_point(aes(x = training_set$YearsExperience, y = training_set$Salary), 
+    colour = 'red') +
+    geom_line(aes(x = training_set$YearsExperience, y = predict(regressor, newdata = training_set)),
+    colour = 'blue') +
+    ggtitle('Salary vs Experience (Training set)') +
+    xlab('Years of Experience (Training set)') +
+    ylab('Salary (Training set)')
+
+
+# Visualising the Test set results
+ggplot() + 
+    geom_point(aes(x = test_set$YearsExperience, y = test_set$Salary), 
+    colour = 'red') +
+    geom_line(aes(x = training_set$YearsExperience, y = predict(regressor, newdata = training_set)),
+    colour = 'blue') +
+    ggtitle('Salary vs Experience (Test set)') +
+    xlab('Years of Experience (Training set)') +
+    ylab('Salary (Training set)')
